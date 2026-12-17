@@ -1,3 +1,15 @@
  <h1>Gallery</h1>
  <a routerLink="/gallery">Перейти до галереї</a>
  <a routerLink="/trash">Перейти до кошика</a>
+<p>Photos in gallery: {{photos().length}}</p>
+@for (photo of photos(); track photo.id; let i = $index) {
+    <img [src]="imageUrls[i]" [alt]="photo.description || 'Photo'">
+    <p>{{ photo.description }}</p>
+    <p>{{ photo.date }}</p>
+    @if(photo.tags?.length) {
+        <p>Теги: {{ photo.tags.join(', ') }}</p>
+    }
+    @if (photo.location) {
+        <p>Місце: {{ photo.location }}</p>
+    }
+}

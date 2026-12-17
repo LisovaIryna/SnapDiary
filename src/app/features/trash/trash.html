@@ -1,6 +1,14 @@
 <a routerLink="/gallery">Повернутися до галереї</a>
 
 <p>Photos in trash: {{trashPhotos().length }}</p>
-@for (photo of trashPhotos(); track photo.id) {
+@for (photo of trashPhotos(); track photo.id; let i = $index) {
+    <img [src]="imageUrls[i]" [alt]="photo.description || 'Photo'">
     <p>{{ photo.description }}</p>
+    <p>{{ photo.date }}</p>
+    @if(photo.tags?.length) {
+        <p>Теги: {{ photo.tags.join(', ') }}</p>
+    }
+    @if (photo.location) {
+        <p>Місце: {{ photo.location }}</p>
+    }
 }
