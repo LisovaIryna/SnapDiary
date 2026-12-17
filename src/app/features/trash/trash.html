@@ -1,1 +1,6 @@
 <a routerLink="/gallery">Повернутися до галереї</a>
+
+<p>Photos in trash: {{trashPhotos().length }}</p>
+@for (photo of trashPhotos(); track photo.id) {
+    <p>{{ photo.description }}</p>
+}

@@ -10,10 +10,4 @@ import { PhotoService } from '../../core/services/photo';
 })
 export class Gallery {
   private photoService = inject(PhotoService);
-
-  constructor() {
-    this.photoService.openDatabase()
-      .then(db => console.log('Database opened', db))
-      .catch (error => console.error('Database error:', error));
-  }
 }
