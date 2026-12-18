@@ -19,7 +19,7 @@ export class Trash implements OnInit, OnDestroy {
       .then(photos => {
         this.trashPhotos.set(photos);
         this.imageUrls = photos.map(photo => URL.createObjectURL(photo.image));
-       })
+      })
       .catch(error => console.error('Error loading trash:', error));
   }
 
