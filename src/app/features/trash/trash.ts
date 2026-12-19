@@ -23,6 +23,15 @@ export class Trash implements OnInit, OnDestroy {
       .catch(error => console.error('Error loading trash:', error));
   }
 
+  async restorePhoto(id: string): Promise<void> {
+    this.photoService.restorePhoto(id)
+      .then(async () => {
+        const photos = await this.photoService.getTrashPhotos();
+        this.trashPhotos.set(photos);
+      })
+      .catch(error => console.error('Error restoring photo:', error));
+  }
+
   ngOnDestroy(): void {
     this.imageUrls.forEach(url => URL.revokeObjectURL(url));
   }
